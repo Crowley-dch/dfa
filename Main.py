@@ -159,8 +159,7 @@ if __name__ == '__main__':
         states = [f'S{i}' for i in range(args.states)]
         start_state = states[0]
         accept_states = set(s for s in states if random.random() < args.accept_prob)
-        if not accept_states:
-            accept_states.add(states[-1])
+        if not accept_states:            accept_states.add(states[-1])
         transitions = generate_dfa(states, alphabet, start_state, accept_states)
         write_dfa_csv(args.out_dfa, transitions, start_state, accept_states, alphabet)
         words = generate_words(alphabet, args.words, args.min_len, args.max_len)
